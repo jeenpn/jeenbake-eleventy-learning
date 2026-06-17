@@ -1,0 +1,13 @@
+contact.db
+
+# Local Netlify folder
+.netlify
+
+# Environment variables
+.env
+
+# Eleventy build output
+_site
+
+# Node packages
+node_modules

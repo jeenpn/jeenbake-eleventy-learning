@@ -1,0 +1,12 @@
+{# _includes/components/category-sidebar.njk #}
+{% if tagCategoryMap and currentCategory %}
+  <h3>Topics in {{ currentCategory }}</h3>
+  <div class="tags-list">
+    {% for tag in tagCategoryMap %}
+      {% set relatedCategories = tagCategoryMap[tag] %}
+      {% if relatedCategories.includes(currentCategory) %}
+        <a href="/tags/{{ tag | slug }}/" class="tag-pill">{{ tag }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

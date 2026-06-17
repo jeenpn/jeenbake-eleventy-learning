@@ -1,0 +1,50 @@
+{# TEMPORARILY HIDDEN - Share bar with large logo and share buttons #}
+{#
+
+<div class="share-bar">
+  <!-- Mobile-only Share Button -->
+  <button class="mobile-share-button">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </svg>
+    <span>Share</span>
+  </button>
+
+  <!-- Share Icons Group (toggle for mobile) -->
+  <div class="share-icons">
+    <a href="#" class="share-icon" id="share-whatsapp" aria-label="Share on WhatsApp">
+      <img src="/assets/icons/whatsapp.svg" alt="WhatsApp">
+    </a>
+    <a href="#" class="share-icon" id="share-telegram" aria-label="Share on Telegram">
+      <img src="/assets/icons/telegram.svg" alt="Telegram">
+    </a>
+<a href="#" class="share-icon" id="share-linkedin" aria-label="Share on LinkedIn">
+  <img src="/assets/icons/linkedin.svg" alt="LinkedIn">
+</a>
+<p class="share-tip" id="linkedin-tip" style="display: none;">
+  ✓ Message copied! Paste it in your LinkedIn post window.
+</p>
+
+    <a href="#" class="share-icon" id="share-facebook" aria-label="Share on Facebook">
+      <img src="/assets/icons/facebook.svg" alt="Facebook">
+    </a>
+    <a href="#" class="share-icon" id="share-twitter" aria-label="Share on Twitter">
+      <img src="/assets/icons/x-twitter.svg" alt="Twitter / X">
+    </a>
+    <a href="#" class="share-icon" id="share-email" aria-label="Share via Email">
+      <img src="/assets/icons/email.svg" alt="Email">
+    </a>
+    <a href="#" class="share-icon" id="share-copy" aria-label="Copy Link">
+      <img src="/assets/icons/copy-link.svg" alt="Copy Link">
+    </a>
+  </div>
+  <!-- Toast Notification - Add just before closing </div> -->
+  <div class="toast-notification" id="toast"></div>
+
+</div>
+#}
+{# END TEMPORARILY HIDDEN #}

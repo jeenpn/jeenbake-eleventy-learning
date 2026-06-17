@@ -1,0 +1,73 @@
+<aside class="ad-box inline-{{ ad.position }}">
+  <div class="ad-header">
+    {% if ad.position == "top" %}
+      Sponsored
+    {% else %}
+      Advertisement
+    {% endif %}
+  </div>
+
+  <div class="ad-content">
+    {% if ad.category == "technical writing" %}
+      {% if ad.position == "top" %}
+        <div class="ad-title">AI-Streamlined Technical Writing</div>
+        <p>Engineered for consistency, speed, and structure.</p>
+        <a href="/services/" class="button">Engineer Documents</a>
+      {% elif ad.position == "middle" %}
+        <div class="ad-title">Structure Creates Speed</div>
+        <p>Turn chaotic notes into consistent, professional documents effortlessly.</p>
+        <a href="/portfolios/" class="button">Document Smarter</a>
+      {% elif ad.position == "bottom" %}
+        <div class="ad-title">Expert Technical Writing, Delivered</div>
+        <p>Need professional docs? We craft your complex documentation. On time.</p>
+        <a href="/contact/" class="button">Start Project</a>
+      {% endif %}
+
+    {% elif ad.category == "web development" %}
+      {% if ad.position == "top" %}
+        <div class="ad-title">Web Dev Without Headaches</div>
+        <p>We build lightning-fast static sites for small businesses.</p>
+        <a href="https://jeenbake.com" rel="sponsored" target="_blank">Visit JeenBake</a>
+      {% elif ad.position == "middle" %}
+        <div class="ad-title">Want Better SEO Rankings?</div>
+        <p>Our lightweight websites load under 1 second. Google loves speed!</p>
+        <a href="/contact/" class="button">Get a Demo</a>
+      {% elif ad.position == "bottom" %}
+        <div class="ad-title">Build Once. Maintain Less.</div>
+        <p>Discover the power of static site generators.</p>
+        <a href="/services/" class="button">Explore Services</a>
+      {% endif %}
+
+    {% elif ad.category == "eLearning" %}
+      {% if ad.position == "top" %}
+        <div class="ad-title">Train Smarter with eLearning</div>
+        <p>Custom LMS-ready sites for onboarding and internal training.</p>
+        <a href="/portfolios/" class="button">View Samples</a>
+      {% elif ad.position == "middle" %}
+        <div class="ad-title">Need an Onboarding Portal?</div>
+        <p>We create interactive guides and checklists for learners.</p>
+        <a href="/sample-checklist/" class="button">Try a Demo</a>
+      {% elif ad.position == "bottom" %}
+        <div class="ad-title">Make Learning Stick</div>
+        <p>Engaging, mobile-first content delivery for your team.</p>
+        <a href="/services/" class="button">Explore Solutions</a>
+      {% endif %}
+
+    {% else %}
+      {# Default Ad #}
+      {% if ad.position == "top" %}
+        <div class="ad-title">Need a Website That Works While You Sleep?</div>
+        <p>Static sites are lightning-fast, secure, and perfect for small businesses.</p>
+        <a href="https://jeenbake.com" rel="sponsored" target="_blank">Visit Our Sponsor</a>
+      {% elif ad.position == "middle" %}
+        <div class="ad-title">Want Better SEO Rankings?</div>
+        <p>Our lightweight sites load under 1 second. Google loves speed!</p>
+        <a href="/contact/" class="button">Get a Demo</a>
+      {% elif ad.position == "bottom" %}
+        <div class="ad-title">Build Once. Maintain Less.</div>
+        <p>Discover the power of static site generators for small businesses.</p>
+        <a href="/services/" class="button">Explore Services</a>
+      {% endif %}
+    {% endif %}
+  </div>
+</aside>

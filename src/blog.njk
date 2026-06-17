@@ -1,0 +1,114 @@
+---
+layout: layout.njk
+title: JeenBake Blog
+subtitle: Curated insights on websites, content, and scalable learning.
+description: Insights, tips, and updates from JeenBake on websites, content, and scalable learning.
+pagination:
+  data: collections.blogPosts
+  size: 10
+
+---
+
+
+{% set DateTime = luxon.DateTime %}
+{% include "components/page-title.njk" %}
+
+<section class="section blog-layout">
+  <!-- Sidebar for Desktop -->
+  <aside class="blog-sidebar">
+    <h3>Categories</h3>
+    <div class="tags-list">
+      {% for category in collections.categoryList | sort %}
+        <a href="/categories/{{ category | slug }}/" class="tag-pill">{{ category }}</a>
+      {% endfor %}
+    </div>
+
+    <h3>Topics</h3>
+    <div class="tags-list">
+      {% for tag in collections.tagList | sort %}
+        <a href="/tags/{{ tag | slug }}/" class="tag-pill">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <!-- Blog Posts Grouped by Month -->
+  <div class="blog-main">
+    {% set months = collections.monthlyGroupedPosts | keys %}
+    {% for month, posts in collections.monthlyGroupedPosts %}
+      {% set isRecent = loop.index0 < 1 %} {# show first month, collapse others #}
+      <div class="monthly-group">
+        <div class="month-label">
+          {{ month }}
+          {% if not isRecent %}
+            <button class="toggle-btn" data-target="month-{{ loop.index0 }}">
+              Show/Hide
+            </button>
+          {% endif %}
+        </div>
+
+        <ul class="blog-list {% if not isRecent %}collapsed{% endif %}" id="month-{{ loop.index0 }}">
+          {% for post in posts %}
+            <li class="blog-card">
+              <h2 class="blog-title">
+                <a href="{{ post.url }}">{{ post.data.title }} <span class="arrow">→</span></a>
+              </h2>
+
+              <p class="blog-date">{{ post.date | readableDate }}</p>
+
+              <div class="meta-tags-inline">
+                {% if post.data.category %}
+                  <div class="meta-tags-group">
+                    <span class="meta-label">Category:</span>
+                    <a href="/categories/{{ post.data.category | slug }}/" class="tag-pill">{{ post.data.category }}</a>
+                  </div>
+                {% endif %}
+
+                {% if post.data.tags %}
+                  <div class="meta-tags-group">
+                    <span class="meta-label">Topics:</span>
+                    <div class="tags-list-inline">
+                      {% for tag in post.data.tags | sort %}
+                        {% if tag !== "post" %}
+                          <a href="/tags/{{ tag | slug }}/" class="tag-pill">{{ tag }}</a>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              <p class="blog-desc">
+                {{ post.data.description or post.templateContent | striptags | truncate(160, true) }}
+              </p>
+
+              <a href="{{ post.url }}" class="read-more-link" aria-label="Read more about {{ post.data.title }}">
+                <span class="read-more-text">Read more</span> →
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+  {% include "share-bar.njk" %}
+
+</section>
+
+<!-- Mobile Floating Toggle Button -->
+<button class="filter-toggle-btn">
+  ☰ Blog Topics
+</button>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll(".toggle-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const target = document.getElementById(this.dataset.target);
+        if (target) {
+          target.classList.toggle("collapsed");
+        }
+      });
+    });
+  });
+</script>

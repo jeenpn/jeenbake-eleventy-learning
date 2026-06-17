@@ -1,0 +1,130 @@
+---
+layout: layout.njk
+title: Let’s Connect
+subtitle: Tell Us Your Vision — We’ll Help You Build It, Write It, and Launch It
+keywords:
+  - contact JeenBake
+  - web development services
+  - technical writing services
+  - content writing inquiry
+  - elearning solutions
+  - technical documentation support
+  - website redesign request
+  - contact for writing and training
+  - digital services inquiry
+
+jsonLdType: ContactPage
+jsonLdExtra:
+  contactPoint:
+    "@type": "ContactPoint"
+    contactType: "customer support"
+    email: "services@jeenbake.com"
+---
+
+{% include "components/page-title.njk" %}
+
+<!-- CONTACT FORM SECTION -->
+<section class="section contact-section content-container">
+  <div class="contact-layout">
+    
+    <!-- Left Pane: Contact Form -->
+    <div class="contact-form">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="company">Company Name</label>
+        <input type="text" id="company" name="company">
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="service">Select a Service</label>
+        <select id="service" name="service" required>
+          <option value="">-- Select a Service --</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Writing & Learning Content">Writing & Learning Content</option>
+          <option value="Semi-Dynamic Website Development">Semi-Dynamic Website (Offer)</option>
+          <option value="Documentation Strategy Conversation">Documentation Strategy Conversation</option>
+          <option value="General Enquiry">General Enquiry</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button id="submitButton" type="submit" class="button">Send Message</button>
+
+        <div class="form-message" id="formMessage" style="display: none;"></div>
+      </form>
+    </div>
+
+    <!-- Right Pane: Service Info -->
+    <div class="service-details">
+      <h3>Our Services</h3>
+
+      <div class="card">
+        <h4>Web Development</h4>
+        <ul>
+          <li>Website Design & Development</li>
+          <li>Website Redesign</li>
+          <li>Web Application Development</li>
+          <li>Ongoing Website Maintenance</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Writing & Learning Content</h4>
+        <ul>
+          <li>Technical Writing (Policies, Processes, SOPs)</li>
+          <li>Training Materials (eLearning, Short Videos)</li>
+          <li>Content for Websites, Blogs, and More</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+<!-- OFFICE ADDRESS & MAP SECTION -->
+<section class="section contact-section content-container">
+  <div class="contact-layout">
+
+    <!-- Left Pane: Office Address -->
+    <div class="contact-form">
+      <h2>Our Office</h2>
+      <p>
+  <strong>JeenBake</strong><br>
+  101. Kaustubham,<br>
+  Kothanur,<br>
+  Bangalore, Karnataka,<br>
+  India – 560077
+</p>
+
+<p>
+  <strong>Email:</strong>
+  <a href="mailto:services@jeenbake.com">services@jeenbake.com</a>
+</p>
+
+    </div>
+
+    <!-- Right Pane: Map -->
+    <div class="service-details">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4002.9022953860112!2d77.64538437515428!3d13.066860412782491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae19fbe293850f%3A0x484e0a6934816746!2sKaustubham%20Apartments!5e1!3m2!1sen!2sin!4v1766674039562!5m2!1sen!2sin"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact Form Script -->
+<script src="/assets/js/contact.js" defer></script>

@@ -1,0 +1,35 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Logo -->
+    <div class="logo-container">
+    <div class="nav-logo">
+      <a href="{{ site.baseUrl }}/" class="logo-link">
+        <img 
+          src="{{ site.baseUrl }}/assets/icons/jeenbake-logo.png" 
+          alt="JeenBake Logo" 
+          class="logo-img"
+        />
+      </a>
+    </div>
+    </div>
+
+
+    <!-- Hamburger Toggle with Label -->
+    <button class="nav-toggle" id="menu-toggle" aria-label="Toggle navigation">
+      ☰ Menu
+    </button>
+
+    <!-- Menu Items -->
+    <div class="menu-container">
+    <ul class="nav-menu">
+      <li><a href="{{ site.baseUrl }}/" class="{% if page.url == '/' %}active{% endif %}">Home</a></li>
+      <li><a href="{{ site.baseUrl }}/services/" class="{% if page.url == '/services/' %}active{% endif %}">Services</a></li>
+      <li><a href="{{ site.baseUrl }}/portfolios/" class="{% if page.url == '/portfolios/' %}active{% endif %}">Portfolios</a></li>
+      <li><a href="{{ site.baseUrl }}/whitepaper/" class="{% if page.url == '/whitepaper/' %}active{% endif %}">Whitepaper</a></li>
+      <li><a href="{{ site.baseUrl }}/about/" class="{% if page.url == '/about/' %}active{% endif %}">About</a></li>
+      <li><a href="{{ site.baseUrl }}/contact/" class="{% if page.url == '/contact/' %}active{% endif %}">Contact</a></li>
+      <li><a href="{{ site.baseUrl }}/blog/" class="{% if page.url.startsWith('/blog/') %}active{% endif %}">{{ site.blogLabel }}</a></li>
+    </ul>
+  </div>
+  </div>
+</nav>
