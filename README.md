@@ -196,3 +196,37 @@ This project helped me learn:
 
 
 
+\---
+
+
+
+\## Screenshots
+
+
+
+\### Homepage
+
+
+
+!\[Homepage](screenshots/hero-right-1.png)
+
+
+
+\### Dashboard
+
+
+
+!\[Dashboard](screenshots/dashboard-view.png)
+
+
+
+\### Procedure Example
+
+
+
+!\[Procedure](screenshots/procedure-preview.png)
+
+
+
+\---
+
